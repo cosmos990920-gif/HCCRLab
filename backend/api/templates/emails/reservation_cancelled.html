@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #ffa726 0%, #ff7043 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+        <h1 style="margin: 0; font-size: 28px;">⚠ Reservation Cancelled</h1>
+    </div>
+    <div style="background: #ffffff; padding: 30px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 10px 10px;">
+        <p style="font-size: 16px; margin-bottom: 20px;">Dear {{ user.get_display_name }},</p>
+        <p style="font-size: 16px; margin-bottom: 20px;">
+            This email confirms that your equipment reservation has been <strong style="color: #ff7043;">cancelled</strong>.
+        </p>
+        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h2 style="margin-top: 0; color: #ff7043; font-size: 20px;">Cancelled Reservation Details</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold; width: 40%;">Device:</td>
+                    <td style="padding: 8px 0;">{{ device.name }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Start Time:</td>
+                    <td style="padding: 8px 0;">{{ reservation.start_time|date:"Y-m-d H:i" }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">End Time:</td>
+                    <td style="padding: 8px 0;">{{ reservation.end_time|date:"Y-m-d H:i" }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Status:</td>
+                    <td style="padding: 8px 0;"><span style="color: #ff7043; font-weight: bold;">Cancelled</span></td>
+                </tr>
+            </table>
+        </div>
+        <div style="background: #e3f2fd; border: 1px solid #90caf9; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <p style="margin: 0; color: #1976d2;">
+                <strong>📅 Good news!</strong> The time slot is now available for other users to book.
+            </p>
+        </div>
+        <p style="font-size: 16px; margin: 20px 0;">
+            You can make a new reservation anytime by browsing our available equipment.
+        </p>
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{ site_url }}/devices" style="display: inline-block; background: #667eea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-right: 10px;">Browse Equipment</a>
+            <a href="{{ site_url }}/my-reservations" style="display: inline-block; background: #6c757d; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">My Reservations</a>
+        </div>
+        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+        <p style="font-size: 14px; color: #666; margin: 0;">
+            Best regards,<br>
+            <strong>{{ site_name }}</strong>
+        </p>
+    </div>
+    <div style="text-align: center; padding: 20px; font-size: 12px; color: #999;">
+        <p>This is an automated email. Please do not reply to this message.</p>
+    </div>
+</body>
+</html>

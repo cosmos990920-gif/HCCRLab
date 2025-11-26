@@ -1,0 +1,11 @@
+Reservation Approved
+
+Hi {{ user.get_display_name|default:user.username }},
+
+Your reservation for {{ device.name }} has been approved.
+{% if venue %}Location: {{ venue.name }}{% endif %}
+Time: {{ start_time|date:"Y-m-d H:i" }} - {{ end_time|date:"Y-m-d H:i" }}
+{% if notes %}Notes from admin: {{ notes }}{% endif %}
+
+View my reservations: {{ reservation_url }}
+

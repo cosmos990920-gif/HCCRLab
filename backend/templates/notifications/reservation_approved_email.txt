@@ -1,0 +1,39 @@
+Cardiff Robot Warehouse - Reservation Approved
+
+Dear {{ user.first_name|default:user.username }},
+
+Great news! Your reservation request has been approved by {{ actor_user.get_display_name }}.
+
+RESERVATION DETAILS:
+====================
+Device: {{ device.name }}
+Category: {{ device.category.name }}
+Location: {{ device.location.name }}
+{% if venue %}Venue: {{ venue.name }} ({{ venue.building }}, {{ venue.room_number }}){% endif %}
+Start Time: {{ start_time|date:"F j, Y g:i A" }}
+End Time: {{ end_time|date:"F j, Y g:i A" }}
+Duration: {{ duration }} hours
+Purpose: {{ reservation.purpose }}
+
+{% if notes %}
+ADMINISTRATOR NOTES:
+===================
+{{ notes }}
+{% endif %}
+
+IMPORTANT REMINDERS:
+===================
+- Please arrive on time for your reservation
+- Bring your student/staff ID for verification
+- Follow all safety protocols when using the equipment
+- Contact us if you need to modify or cancel your reservation
+
+You can view all your reservations at: {{ reservation_url }}
+
+---
+This is an automated message from the Cardiff Robot Warehouse system.
+If you have any questions, please contact our support team.
+
+Cardiff University Robot Warehouse
+Engineering Building, Cardiff University
+Cardiff, Wales, UK

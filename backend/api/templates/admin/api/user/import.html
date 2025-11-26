@@ -1,0 +1,272 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Bulk Import Users | Django site admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    .import-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .import-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #D82027;
+    }
+    
+    .import-header h1 {
+        color: #D82027;
+        margin: 0 0 10px 0;
+    }
+    
+    .import-header p {
+        color: #666;
+        margin: 0;
+    }
+    
+    .step-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border-left: 4px solid #D82027;
+    }
+    
+    .step-section h3 {
+        color: #333;
+        margin: 0 0 15px 0;
+        font-size: 18px;
+    }
+    
+    .step-section p {
+        color: #666;
+        margin: 0 0 15px 0;
+        line-height: 1.6;
+    }
+    
+    .download-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .download-btn:hover {
+        background: #218838;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .download-btn i {
+        margin-right: 8px;
+    }
+    
+    .upload-section {
+        margin-top: 30px;
+        padding: 30px;
+        background: white;
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .upload-section h3 {
+        color: #333;
+        margin: 0 0 20px 0;
+    }
+    
+    .file-input-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+    
+    .file-input-wrapper input[type="file"] {
+        position: absolute;
+        left: -9999px;
+    }
+    
+    .file-input-label {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #007bff;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .file-input-label:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .file-name {
+        display: block;
+        margin-top: 10px;
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .submit-btn {
+        padding: 12px 40px;
+        background: #D82027;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .submit-btn:hover {
+        background: #C53030;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .submit-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .info-box {
+        background: #e7f3ff;
+        border-left: 4px solid #2196F3;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 4px;
+    }
+    
+    .info-box h4 {
+        color: #2196F3;
+        margin: 0 0 10px 0;
+        font-size: 16px;
+    }
+    
+    .info-box ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+    
+    .info-box li {
+        color: #666;
+        margin-bottom: 5px;
+        line-height: 1.5;
+    }
+    
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #666;
+        text-decoration: none;
+    }
+    
+    .back-link:hover {
+        color: #D82027;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="import-container">
+    <div class="import-header">
+        <h1><i class="fas fa-file-upload"></i> Bulk Import Users</h1>
+        <p>Import user information in bulk via Excel file</p>
+    </div>
+    
+    <!-- Step 1: Download Template -->
+    <div class="step-section">
+        <h3><i class="fas fa-download"></i> Step 1: Download Template</h3>
+        <p>First, download the Excel template file which contains descriptions of all required and optional fields.</p>
+        <a href="{% url 'admin:api_user_download_template' %}" class="download-btn">
+            <i class="fas fa-file-excel"></i>
+            Download Excel Template
+        </a>
+    </div>
+    
+    <!-- Step 2: Fill Template -->
+    <div class="step-section">
+        <h3><i class="fas fa-edit"></i> Step 2: Fill in User Information</h3>
+        <p>Fill in user information in the downloaded template. Please note:</p>
+        <ul style="margin: 10px 0 0 20px; color: #666;">
+            <li>Fields marked with * are required</li>
+            <li>Username and email must be unique</li>
+            <li>If password is not provided, the system will use default password: password123</li>
+            <li>Start filling data from row 3 (first two rows are header and description)</li>
+        </ul>
+    </div>
+    
+    <!-- Step 3: Upload File -->
+    <div class="step-section">
+        <h3><i class="fas fa-upload"></i> Step 3: Upload File</h3>
+        <div class="upload-section">
+            <form method="post" enctype="multipart/form-data" id="importForm">
+                {% csrf_token %}
+                
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" id="fileInput" accept=".xlsx,.xls" required>
+                    <label for="fileInput" class="file-input-label">
+                        <i class="fas fa-folder-open"></i> Choose Excel File
+                    </label>
+                    <span class="file-name" id="fileName">No file selected</span>
+                </div>
+                
+                <div>
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                        <i class="fas fa-cloud-upload-alt"></i> Start Import
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Info Box -->
+    <div class="info-box">
+        <h4><i class="fas fa-info-circle"></i> Important Notes</h4>
+        <ul>
+            <li>Supported file formats: .xlsx, .xls</li>
+            <li>Recommended to import no more than 1000 users at a time</li>
+            <li>Do not close the page during import</li>
+            <li>If import fails, please check if the Excel file format is correct</li>
+            <li>Duplicate usernames or emails will be skipped</li>
+        </ul>
+    </div>
+    
+    <a href="{% url 'admin:api_user_changelist' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to User List
+    </a>
+</div>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    const fileName = e.target.files[0] ? e.target.files[0].name : 'No file selected';
+    document.getElementById('fileName').textContent = fileName;
+    document.getElementById('submitBtn').disabled = !e.target.files[0];
+});
+
+document.getElementById('importForm').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Importing...';
+});
+</script>
+{% endblock %}

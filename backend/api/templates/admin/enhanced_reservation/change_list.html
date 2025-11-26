@@ -1,0 +1,15 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block object-tools-items %}
+  <li>
+    <a href="{{ toggle_auto_approve_url }}"
+       class="button"
+       style="background-color: {% if auto_approve_enabled %}#ffc107{% else %}#28a745{% endif %}; color: #fff;">
+      {% if auto_approve_enabled %}Disable Auto-approve{% else %}Enable Auto-approve{% endif %}
+    </a>
+  </li>
+  {{ block.super }}
+{% endblock %}
+
+

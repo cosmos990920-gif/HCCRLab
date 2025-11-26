@@ -1,0 +1,43 @@
+# Render部署专用依赖文件
+# 包含所有必需的包，移除可能导致问题的包
+
+# Django核心
+Django==4.2.22
+djangorestframework==3.15.2
+
+# 数据库 - 使用psycopg2-binary (兼容Python 3.11)
+psycopg2-binary==2.9.10
+
+# CORS支持
+django-cors-headers==4.6.0
+
+# JWT认证
+djangorestframework-simplejwt==5.3.0
+
+# 过滤和搜索
+django-filter==24.3
+
+# API文档
+drf-spectacular==0.27.2
+
+# 环境变量
+python-dotenv==1.0.1
+
+# 生产服务器
+gunicorn==21.2.0
+
+# 静态文件处理
+whitenoise==6.8.2
+
+# 图像处理（如果需要）
+Pillow==10.4.0
+
+# 时区处理
+pytz==2024.2
+
+# 其他工具
+requests==2.32.3
+urllib3==2.2.3
+
+# 必需：提供 pkg_resources，SimpleJWT 在导入时依赖它
+setuptools>=69.0.0

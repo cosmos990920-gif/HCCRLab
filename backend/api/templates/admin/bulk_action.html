@@ -1,0 +1,98 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block title %}Bulk Action - {{ model_name|capfirst }}{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/enhanced-forms.css' %}">
+    <script src="{% static 'admin/js/enhanced-forms.js' %}"></script>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+    &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ model_name|capfirst }}</a>
+    &rsaquo; {% trans 'Bulk Action' %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="enhanced-fieldset">
+    <h1>{% trans 'Bulk Action' %} - {{ model_name|capfirst }}</h1>
+    
+    <div class="bulk-action-info">
+        <p>{% trans 'Select an action to apply to the selected items. Some actions may require confirmation.' %}</p>
+    </div>
+    
+    <form method="post" class="bulk-action-form" data-auto-save="bulk_action_form">
+        {% csrf_token %}
+        
+        <div class="form-row">
+            <div>
+                {{ form.action.label_tag }}
+                {{ form.action }}
+                {% if form.action.help_text %}
+                    <div class="help">{{ form.action.help_text }}</div>
+                {% endif %}
+                {% if form.action.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.action.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-row" id="confirmation-row" style="display: none;">
+            <div>
+                {{ form.confirm }}
+                {{ form.confirm.label_tag }}
+                {% if form.confirm.help_text %}
+                    <div class="help">{{ form.confirm.help_text }}</div>
+                {% endif %}
+                {% if form.confirm.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.confirm.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if form.non_field_errors %}
+            <ul class="errorlist">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        
+        <div class="submit-row">
+            <input type="submit" value="{% trans 'Apply Action' %}" class="btn btn-primary">
+            <a href="{% url opts|admin_urlname:'changelist' %}" class="btn btn-secondary">{% trans 'Cancel' %}</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const actionSelect = document.querySelector('select[name="action"]');
+    const confirmationRow = document.getElementById('confirmation-row');
+    const destructiveActions = ['delete', 'reject', 'deactivate'];
+    
+    if (actionSelect && confirmationRow) {
+        actionSelect.addEventListener('change', function() {
+            if (destructiveActions.includes(this.value)) {
+                confirmationRow.style.display = 'block';
+            } else {
+                confirmationRow.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

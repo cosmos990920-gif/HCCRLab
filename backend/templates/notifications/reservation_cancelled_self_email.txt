@@ -1,0 +1,26 @@
+Cardiff University 机器人仓库管理系统
+预约取消通知
+
+你好 {{ user.get_display_name }}，
+
+你的设备预约已成功取消。
+
+预约详情：
+- 设备：{{ device.name }}
+- 开始时间：{{ start_time|date:"Y年m月d日 H:i" }}
+- 结束时间：{{ end_time|date:"Y年m月d日 H:i" }}
+{% if venue %}- 场地：{{ venue.name }}{% endif %}
+- 取消时间：{% now "Y年m月d日 H:i" %}
+
+如果你需要重新预约，可以：
+1. 浏览可用设备
+2. 选择新的时间段
+3. 提交新的预约申请
+
+查看我的预约：{{ reservation_url }}
+
+如有任何问题，请联系管理员。
+
+---
+Cardiff University Robot Warehouse Management System
+此邮件由系统自动发送，请勿回复

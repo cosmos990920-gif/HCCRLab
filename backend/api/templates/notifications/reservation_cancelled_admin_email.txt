@@ -1,0 +1,11 @@
+Reservation Cancelled by Admin
+
+Hi {{ user.get_display_name|default:user.username }},
+
+Your reservation for {{ device.name }} has been cancelled by an administrator.
+{% if venue %}Location: {{ venue.name }}{% endif %}
+Time: {{ start_time|date:"Y-m-d H:i" }} - {{ end_time|date:"Y-m-d H:i" }}
+{% if notes %}Reason/Notes: {{ notes }}{% endif %}
+
+View my reservations: {{ reservation_url }}
+

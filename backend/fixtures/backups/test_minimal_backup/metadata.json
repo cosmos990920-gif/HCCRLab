@@ -1,0 +1,17 @@
+{
+  "created_at": "2025-08-10T11:11:18.527992",
+  "django_version": "4.2.22",
+  "include_media": false,
+  "models_count": {
+    "users": 5,
+    "device_categories": 5,
+    "locations": 3,
+    "devices": 3,
+    "reservations": 0,
+    "feedback": 0,
+    "notifications": 0,
+    "user_activities": 0,
+    "audit_logs": 0
+  },
+  "description": "Backup created on 2025-08-10 11:11:18"
+}

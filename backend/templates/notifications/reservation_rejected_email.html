@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Rejected - Cardiff Robot Warehouse</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #D82027;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .logo {
+            color: #D82027;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .status-badge {
+            background-color: #EF4444;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .reservation-details {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .detail-value {
+            color: #212529;
+        }
+        .rejection-reason {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .rejection-title {
+            font-weight: bold;
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+        .action-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #D82027;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background-color: #C53030;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .next-steps {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+        }
+        .next-steps h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Cardiff Robot Warehouse</div>
+            <h1>Reservation Rejected</h1>
+            <div class="status-badge">✗ REJECTED</div>
+        </div>
+
+        <p>Dear {{ user.first_name|default:user.username }},</p>
+
+        <p>We regret to inform you that your reservation request has been rejected by {{ actor_user.get_display_name }}.</p>
+
+        <div class="reservation-details">
+            <h3>Reservation Details</h3>
+            
+            <div class="detail-row">
+                <span class="detail-label">Device:</span>
+                <span class="detail-value">{{ device.name }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Category:</span>
+                <span class="detail-value">{{ device.category.name }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Location:</span>
+                <span class="detail-value">{{ device.location.name }}</span>
+            </div>
+            
+            {% if venue %}
+            <div class="detail-row">
+                <span class="detail-label">Venue:</span>
+                <span class="detail-value">{{ venue.name }} ({{ venue.building }}, {{ venue.room_number }})</span>
+            </div>
+            {% endif %}
+            
+            <div class="detail-row">
+                <span class="detail-label">Start Time:</span>
+                <span class="detail-value">{{ start_time|date:"F j, Y g:i A" }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">End Time:</span>
+                <span class="detail-value">{{ end_time|date:"F j, Y g:i A" }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Duration:</span>
+                <span class="detail-value">{{ duration }} hours</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Purpose:</span>
+                <span class="detail-value">{{ reservation.purpose }}</span>
+            </div>
+        </div>
+
+        {% if notes %}
+        <div class="rejection-reason">
+            <div class="rejection-title">Reason for Rejection:</div>
+            <p>{{ notes }}</p>
+        </div>
+        {% endif %}
+
+        <div class="next-steps">
+            <h4>What can you do next?</h4>
+            <ul>
+                <li>Review the rejection reason and address any concerns</li>
+                <li>Submit a new reservation request with modifications</li>
+                <li>Contact our support team if you need clarification</li>
+                <li>Consider alternative devices or time slots</li>
+            </ul>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ site_url }}/devices" class="btn">Browse Devices</a>
+            <a href="{{ reservation_url }}" class="btn btn-secondary">View My Reservations</a>
+        </div>
+
+        <div class="footer">
+            <p>This is an automated message from the Cardiff Robot Warehouse system.</p>
+            <p>If you have any questions about this rejection, please contact our support team.</p>
+            <p><strong>Cardiff University Robot Warehouse</strong><br>
+            Engineering Building, Cardiff University<br>
+            Cardiff, Wales, UK</p>
+        </div>
+    </div>
+</body>
+</html>

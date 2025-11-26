@@ -1,0 +1,117 @@
+[
+{
+  "model": "api.device",
+  "pk": "6f9eea30-6396-44b1-8179-d02ff8672dac",
+  "fields": {
+    "name": "TurtleBot3 Burger #1",
+    "description": "Compact robot platform for education",
+    "model_number": "TurtleBot3 Burger",
+    "serial_number": "TB3B-001",
+    "manufacturer": "ROBOTIS",
+    "category": 11,
+    "location": 5,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "dimensions": "138mm x 178mm x 192mm",
+      "weight": "1kg",
+      "max_speed": "0.22 m/s",
+      "sensors": [
+        "LIDAR",
+        "IMU",
+        "Encoder"
+      ],
+      "connectivity": [
+        "WiFi",
+        "Bluetooth"
+      ],
+      "battery_life": "2.5 hours"
+    },
+    "purchase_date": "2024-08-10",
+    "purchase_price": null,
+    "warranty_expiry": "2026-08-10",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.581Z",
+    "updated_at": "2025-08-10T02:59:25.581Z",
+    "created_by": null
+  }
+},
+{
+  "model": "api.device",
+  "pk": "e6141c52-3f7e-4329-8157-66c0899ef548",
+  "fields": {
+    "name": "Ultrasonic Sensor #1",
+    "description": "Distance measurement sensor",
+    "model_number": "HC-SR04",
+    "serial_number": "US-HC04-001",
+    "manufacturer": "Generic",
+    "category": 12,
+    "location": 6,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "range": "2cm - 400cm",
+      "accuracy": "3mm",
+      "operating_voltage": "5V",
+      "frequency": "40Hz"
+    },
+    "purchase_date": "2025-05-12",
+    "purchase_price": null,
+    "warranty_expiry": "2026-05-12",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.593Z",
+    "updated_at": "2025-08-10T02:59:25.593Z",
+    "created_by": null
+  }
+},
+{
+  "model": "api.device",
+  "pk": "f40a6c2c-0a46-47a3-b330-29dcc05b4829",
+  "fields": {
+    "name": "Arduino Uno R3 #1",
+    "description": "Microcontroller board for prototyping",
+    "model_number": "Arduino Uno R3",
+    "serial_number": "ARD-UNO-001",
+    "manufacturer": "Arduino",
+    "category": 13,
+    "location": 6,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "microcontroller": "ATmega328P",
+      "operating_voltage": "5V",
+      "digital_pins": 14,
+      "analog_pins": 6,
+      "flash_memory": "32KB"
+    },
+    "purchase_date": "2025-02-11",
+    "purchase_price": null,
+    "warranty_expiry": "2027-02-06",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.588Z",
+    "updated_at": "2025-08-10T02:59:25.588Z",
+    "created_by": null
+  }
+}
+]

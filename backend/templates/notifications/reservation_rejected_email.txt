@@ -1,0 +1,40 @@
+Cardiff Robot Warehouse - Reservation Rejected
+
+Dear {{ user.first_name|default:user.username }},
+
+We regret to inform you that your reservation request has been rejected by {{ actor_user.get_display_name }}.
+
+RESERVATION DETAILS:
+====================
+Device: {{ device.name }}
+Category: {{ device.category.name }}
+Location: {{ device.location.name }}
+{% if venue %}Venue: {{ venue.name }} ({{ venue.building }}, {{ venue.room_number }}){% endif %}
+Start Time: {{ start_time|date:"F j, Y g:i A" }}
+End Time: {{ end_time|date:"F j, Y g:i A" }}
+Duration: {{ duration }} hours
+Purpose: {{ reservation.purpose }}
+
+{% if notes %}
+REASON FOR REJECTION:
+====================
+{{ notes }}
+{% endif %}
+
+WHAT CAN YOU DO NEXT?
+=====================
+- Review the rejection reason and address any concerns
+- Submit a new reservation request with modifications
+- Contact our support team if you need clarification
+- Consider alternative devices or time slots
+
+You can browse available devices at: {{ site_url }}/devices
+You can view all your reservations at: {{ reservation_url }}
+
+---
+This is an automated message from the Cardiff Robot Warehouse system.
+If you have any questions about this rejection, please contact our support team.
+
+Cardiff University Robot Warehouse
+Engineering Building, Cardiff University
+Cardiff, Wales, UK

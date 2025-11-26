@@ -1,0 +1,64 @@
+services:
+  # Backend API Service
+  - type: web
+    name: robot-warehouse-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: robot_warehouse.settings_render
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: robot-warehouse-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: robot-warehouse-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: robot-warehouse-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: robot-warehouse-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: robot-warehouse-db
+          property: port
+      - key: FRONTEND_URL
+        value: https://robot-warehouse-frontend.onrender.com
+
+  # Frontend Service - Using Docker with Nginx
+  - type: web
+    name: robot-warehouse-frontend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./frontend
+    envVars:
+      - key: NODE_OPTIONS
+        value: "--max_old_space_size=2048"
+      - key: VUE_APP_API_BASE_URL
+        value: https://robot-warehouse-backend.onrender.com/api
+      - key: VUE_APP_API_TIMEOUT
+        value: "30000"
+      - key: VUE_APP_ENABLE_OFFLINE_SUPPORT
+        value: "true"
+      - key: VUE_APP_CACHE_ENABLED
+        value: "true"
+      - key: VUE_APP_DEBUG
+        value: "false"
+
+# Database
+databases:
+  - name: robot-warehouse-db
+    databaseName: robot_warehouse
+    user: robot_warehouse_user

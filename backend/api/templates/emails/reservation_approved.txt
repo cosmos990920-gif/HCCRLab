@@ -1,0 +1,25 @@
+Reservation Approved - Cardiff University Equipment Portal
+
+Dear {{ user.get_display_name }},
+
+Great news! Your equipment reservation has been APPROVED.
+
+Reservation Details:
+--------------------
+Device: {{ device.name }}
+Start Time: {{ reservation.start_time|date:"Y-m-d H:i" }}
+End Time: {{ reservation.end_time|date:"Y-m-d H:i" }}
+Status: Approved
+
+Important Reminders:
+- Please arrive on time to collect the equipment
+- Return the equipment by the end time to avoid penalties
+- Contact us if you need to modify or cancel your reservation
+
+View your reservation: {{ site_url }}/my-reservations
+
+Best regards,
+{{ site_name }}
+
+---
+This is an automated email. Please do not reply to this message.

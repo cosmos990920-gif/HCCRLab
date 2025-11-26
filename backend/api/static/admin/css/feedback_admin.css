@@ -1,0 +1,60 @@
+/* Feedback Admin Custom Styles */
+
+/* Read status badge styling */
+.read-status-toggle {
+    display: inline-block;
+    text-decoration: none !important;
+}
+
+.read-status-toggle .badge {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.read-status-toggle:hover .badge {
+    opacity: 0.85;
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.read-status-toggle:active .badge {
+    transform: scale(0.98);
+}
+
+/* Badge colors */
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Message preview styling */
+.message-preview {
+    display: inline-block;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: help;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .message-preview {
+        max-width: 150px;
+    }
+}

@@ -1,0 +1,53 @@
+[
+{
+  "model": "api.location",
+  "pk": 5,
+  "fields": {
+    "name": "Main Lab",
+    "building": "Queen's Building",
+    "room": "QE/1.23",
+    "floor": "1st Floor",
+    "description": "Primary robotics laboratory",
+    "contact_person": "Dr. Smith",
+    "contact_email": "smith@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4001",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.561Z",
+    "updated_at": "2025-08-10T02:59:25.561Z"
+  }
+},
+{
+  "model": "api.location",
+  "pk": 6,
+  "fields": {
+    "name": "Storage Room A",
+    "building": "Queen's Building",
+    "room": "QE/1.15",
+    "floor": "1st Floor",
+    "description": "Secure storage for equipment",
+    "contact_person": "Lab Technician",
+    "contact_email": "lab.tech@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4002",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.568Z",
+    "updated_at": "2025-08-10T02:59:25.568Z"
+  }
+},
+{
+  "model": "api.location",
+  "pk": 7,
+  "fields": {
+    "name": "Project Room",
+    "building": "Queen's Building",
+    "room": "QE/2.10",
+    "floor": "2nd Floor",
+    "description": "Student project workspace",
+    "contact_person": "Dr. Jones",
+    "contact_email": "jones@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4003",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.572Z",
+    "updated_at": "2025-08-10T02:59:25.572Z"
+  }
+}
+]

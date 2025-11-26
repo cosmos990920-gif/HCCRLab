@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ docs.title }} - API Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #D82027, #C53030);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #D82027;
+            border-bottom: 2px solid #D82027;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .section h3 {
+            color: #374151;
+            margin-top: 25px;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #D82027;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .endpoint-title {
+            font-weight: bold;
+            color: #D82027;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        
+        .method.get { background: #10B981; color: white; }
+        .method.post { background: #3B82F6; color: white; }
+        .method.put { background: #F59E0B; color: white; }
+        .method.delete { background: #EF4444; color: white; }
+        
+        .code {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .parameter {
+            background: #e5e7eb;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .status-code {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 8px;
+        }
+        
+        .status-200 { background: #10B981; color: white; }
+        .status-201 { background: #059669; color: white; }
+        .status-400 { background: #F59E0B; color: white; }
+        .status-401 { background: #EF4444; color: white; }
+        .status-403 { background: #DC2626; color: white; }
+        .status-404 { background: #7C2D12; color: white; }
+        .status-500 { background: #991B1B; color: white; }
+        
+        .workflow-status {
+            display: inline-block;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .computer-type {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        
+        .nav {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav a {
+            color: #D82027;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .nav a:hover {
+            background-color: #f3f4f6;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ docs.title }}</h1>
+        <p>{{ docs.description }}</p>
+        <p><strong>Version:</strong> {{ docs.version }} | <strong>Base URL:</strong> {{ docs.base_url }}</p>
+    </div>
+    
+    <nav class="nav">
+        <ul>
+            <li><a href="#venues">Venues</a></li>
+            <li><a href="#enhanced-reservations">Enhanced Reservations</a></li>
+            <li><a href="#computer-rentals">Computer Rentals</a></li>
+            <li><a href="#locations">Locations & Floor Plans</a></li>
+            <li><a href="#authentication">Authentication</a></li>
+            <li><a href="#workflow-statuses">Workflow Statuses</a></li>
+            <li><a href="#computer-types">Computer Types</a></li>
+            <li><a href="#error-handling">Error Handling</a></li>
+        </ul>
+    </nav>
+    
+    <div id="venues" class="section">
+        <h2>Venues API</h2>
+        <p>{{ docs.endpoints.venues.description }}</p>
+        
+        {% for endpoint_path, endpoint_info in docs.endpoints.venues.endpoints.items %}
+        <div class="endpoint">
+            <div class="endpoint-title">
+                <span class="method {{ endpoint_path|slice:':4'|lower }}">{{ endpoint_path|slice:':4' }}</span>
+                {{ endpoint_path|slice:'4:' }}
+            </div>
+            <p>{{ endpoint_info.description }}</p>
+            
+            {% if endpoint_info.authentication %}
+            <p><strong>Authentication:</strong> {{ endpoint_info.authentication }}</p>
+            {% endif %}
+            
+            {% if endpoint_info.parameters %}
+            <h4>Parameters:</h4>
+            {% for param, desc in endpoint_info.parameters.items %}
+            <div class="parameter">{{ param }}: {{ desc }}</div>
+            {% endfor %}
+            {% endif %}
+            
+            {% if endpoint_info.request_body %}
+            <h4>Request Body:</h4>
+            <div class="code">{{ endpoint_info.request_body|pprint }}</div>
+            {% endif %}
+            
+            {% if endpoint_info.response_example %}
+            <h4>Response Example:</h4>
+            <div class="code">{{ endpoint_info.response_example|pprint }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="enhanced-reservations" class="section">
+        <h2>Enhanced Reservations API</h2>
+        <p>{{ docs.endpoints.enhanced_reservations.description }}</p>
+        
+        {% for endpoint_path, endpoint_info in docs.endpoints.enhanced_reservations.endpoints.items %}
+        <div class="endpoint">
+            <div class="endpoint-title">
+                <span class="method {{ endpoint_path|slice:':4'|lower }}">{{ endpoint_path|slice:':4' }}</span>
+                {{ endpoint_path|slice:'4:' }}
+            </div>
+            <p>{{ endpoint_info.description }}</p>
+            
+            {% if endpoint_info.authentication %}
+            <p><strong>Authentication:</strong> {{ endpoint_info.authentication }}</p>
+            {% endif %}
+            
+            {% if endpoint_info.parameters %}
+            <h4>Parameters:</h4>
+            {% for param, desc in endpoint_info.parameters.items %}
+            <div class="parameter">{{ param }}: {{ desc }}</div>
+            {% endfor %}
+            {% endif %}
+            
+            {% if endpoint_info.request_body %}
+            <h4>Request Body:</h4>
+            <div class="code">{{ endpoint_info.request_body|pprint }}</div>
+            {% endif %}
+            
+            {% if endpoint_info.response_example %}
+            <h4>Response Example:</h4>
+            <div class="code">{{ endpoint_info.response_example|pprint }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="computer-rentals" class="section">
+        <h2>Computer Rentals API</h2>
+        <p>{{ docs.endpoints.computer_rentals.description }}</p>
+        
+        {% for endpoint_path, endpoint_info in docs.endpoints.computer_rentals.endpoints.items %}
+        <div class="endpoint">
+            <div class="endpoint-title">
+                <span class="method {{ endpoint_path|slice:':4'|lower }}">{{ endpoint_path|slice:':4' }}</span>
+                {{ endpoint_path|slice:'4:' }}
+            </div>
+            <p>{{ endpoint_info.description }}</p>
+            
+            {% if endpoint_info.authentication %}
+            <p><strong>Authentication:</strong> {{ endpoint_info.authentication }}</p>
+            {% endif %}
+            
+            {% if endpoint_info.parameters %}
+            <h4>Parameters:</h4>
+            {% for param, desc in endpoint_info.parameters.items %}
+            <div class="parameter">{{ param }}: {{ desc }}</div>
+            {% endfor %}
+            {% endif %}
+            
+            {% if endpoint_info.request_body %}
+            <h4>Request Body:</h4>
+            <div class="code">{{ endpoint_info.request_body|pprint }}</div>
+            {% endif %}
+            
+            {% if endpoint_info.response_example %}
+            <h4>Response Example:</h4>
+            <div class="code">{{ endpoint_info.response_example|pprint }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="locations" class="section">
+        <h2>Locations & Floor Plans API</h2>
+        <p>{{ docs.endpoints.locations.description }}</p>
+        
+        {% for endpoint_path, endpoint_info in docs.endpoints.locations.endpoints.items %}
+        <div class="endpoint">
+            <div class="endpoint-title">
+                <span class="method {{ endpoint_path|slice:':4'|lower }}">{{ endpoint_path|slice:':4' }}</span>
+                {{ endpoint_path|slice:'4:' }}
+            </div>
+            <p>{{ endpoint_info.description }}</p>
+            
+            {% if endpoint_info.authentication %}
+            <p><strong>Authentication:</strong> {{ endpoint_info.authentication }}</p>
+            {% endif %}
+            
+            {% if endpoint_info.request_body %}
+            <h4>Request Body:</h4>
+            <div class="code">{{ endpoint_info.request_body }}</div>
+            {% endif %}
+            
+            {% if endpoint_info.response_example %}
+            <h4>Response Example:</h4>
+            <div class="code">{{ endpoint_info.response_example|pprint }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="authentication" class="section">
+        <h2>Authentication</h2>
+        <p>{{ docs.authentication.description }}</p>
+        
+        <h3>Methods:</h3>
+        <ul>
+            {% for method in docs.authentication.methods %}
+            <li>{{ method }}</li>
+            {% endfor %}
+        </ul>
+        
+        <h3>Headers:</h3>
+        {% for header, value in docs.authentication.headers.items %}
+        <div class="parameter">{{ header }}: {{ value }}</div>
+        {% endfor %}
+    </div>
+    
+    <div id="workflow-statuses" class="section">
+        <h2>Workflow Statuses</h2>
+        <p>{{ docs.workflow_statuses.description }}</p>
+        
+        {% for status in docs.workflow_statuses.statuses %}
+        <div class="workflow-status">
+            <strong>{{ status.name }}</strong> ({{ status.key }}): {{ status.description }}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="computer-types" class="section">
+        <h2>Computer Types</h2>
+        <p>{{ docs.computer_types.description }}</p>
+        
+        {% for computer_type in docs.computer_types.types %}
+        <div class="computer-type">
+            <strong>{{ computer_type.name }}</strong> ({{ computer_type.key }})<br>
+            Daily Rate: ${{ computer_type.daily_rate }} | Deposit: ${{ computer_type.deposit }}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="error-handling" class="section">
+        <h2>Error Handling</h2>
+        <p>{{ docs.error_handling.description }}</p>
+        
+        {% for code, description in docs.error_handling.codes.items %}
+        <div>
+            <span class="status-code status-{{ code }}">{{ code }}</span>
+            {{ description }}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="section">
+        <h2>Quick Start</h2>
+        <p>Here's a quick example of how to use the Enhanced Reservation System API:</p>
+        
+        <h3>1. Authenticate</h3>
+        <div class="code">
+POST /api/auth/login/
+{
+  "email": "user@cardiff.ac.uk",
+  "password": "your_password"
+}
+        </div>
+        
+        <h3>2. Check Available Venues</h3>
+        <div class="code">
+POST /api/venues/check_availability/
+Authorization: Bearer &lt;your_token&gt;
+{
+  "start_time": "2024-01-15T10:00:00Z",
+  "end_time": "2024-01-15T12:00:00Z"
+}
+        </div>
+        
+        <h3>3. Create Enhanced Reservation</h3>
+        <div class="code">
+POST /api/enhanced-reservations/
+Authorization: Bearer &lt;your_token&gt;
+{
+  "device": "device_uuid",
+  "start_time": "2024-01-15T10:00:00Z",
+  "end_time": "2024-01-15T12:00:00Z",
+  "purpose": "Testing robotic arm calibration",
+  "venue": "venue_uuid"
+}
+        </div>
+        
+        <h3>4. Check Computer Rental Costs</h3>
+        <div class="code">
+POST /api/computer-rentals/calculate_cost/
+Authorization: Bearer &lt;your_token&gt;
+{
+  "computer_type": "laptop_advanced",
+  "start_date": "2024-01-15T09:00:00Z",
+  "end_date": "2024-01-22T17:00:00Z"
+}
+        </div>
+    </div>
+    
+    <footer class="section" style="text-align: center; color: #6b7280;">
+        <p>Enhanced Reservation System API Documentation</p>
+        <p>Cardiff University Robot Warehouse Manager</p>
+    </footer>
+</body>
+</html>

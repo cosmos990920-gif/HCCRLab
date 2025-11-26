@@ -1,0 +1,1518 @@
+[
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "admin",
+    "model": "logentry"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "auth",
+    "model": "permission"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "auth",
+    "model": "group"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "contenttypes",
+    "model": "contenttype"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "sessions",
+    "model": "session"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "user"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "devicecategory"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "location"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "device"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "reservation"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "feedback"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "notification"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "useractivity"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "api",
+    "model": "auditlog"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "token_blacklist",
+    "model": "outstandingtoken"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "token_blacklist",
+    "model": "blacklistedtoken"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "sites",
+    "model": "site"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "account",
+    "model": "emailaddress"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "account",
+    "model": "emailconfirmation"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialapp"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialaccount"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialtoken"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "chva8acj5x59740b7f5ueffqbnrggbug",
+  "fields": {
+    "session_data": ".eJwNyksKgCAURuG93Gllv9fs4Tqai5SEEBFqQUR7T87wOy_tLmXrlhzukB8yxGDdYGwwzXIwmo3uBaueVVcBBqCawmndukafUvklDwIlWeBKPlq3-SMXWK64t6OQSoC-H_NTHKE:1uknkW:PGj9bUQARdRCBS-KL6pFc_8rhPNwYyUJVWyzmGb-Z2c",
+    "expire_date": "2025-08-10T17:52:56.239Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "i1f5co8vqjq70bj2gwxjmg19btxbuzp9",
+  "fields": {
+    "session_data": ".eJxVT8luwjAQ_RUrJ1AhjJfETji1PbQSpZcicYzseCAuaYwS01X99zqIA9Xc3jrvJ6n0KTTVacC-cjYpE5rMrjGj6wN2I2Ffdbf3ae270DuTjpL0wg7p2lts7y7afwGNHproZhIZzTU1UqqCi9xQISkKo2ktFdtxWkjBOMdaFQhSGBTWUsEBas6hyHQMbfUQKl0H9-7C1xgJLJuDmkOxobJkecllSpXKgN4AlADR4o6VtrbHYRiXMZlCvHHh-TW9xy5EYu2_XdvqRZYCmWxdZ_3HQJ43hEb1kkQgF0vymYspuT0eW9yiWbmwyGIdz8lk9bhZP81I6w5IHrA--Cm5b3r_hgvK1bkQyIve6d5dLMnvH2Ndbx0:1uknL3:4TA08sqrurCtawYRaKBENel8wcycps4EsPhtreevRMs",
+    "expire_date": "2025-08-10T17:26:37.189Z"
+  }
+},
+{
+  "model": "api.devicecategory",
+  "pk": 11,
+  "fields": {
+    "name": "Robots",
+    "description": "Autonomous and programmable robotic systems",
+    "icon": "robot",
+    "color": "#6B7280",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.529Z",
+    "updated_at": "2025-08-10T02:59:25.529Z"
+  }
+},
+{
+  "model": "api.devicecategory",
+  "pk": 12,
+  "fields": {
+    "name": "Sensors",
+    "description": "Various sensors for data collection",
+    "icon": "sensor",
+    "color": "#6B7280",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.535Z",
+    "updated_at": "2025-08-10T02:59:25.535Z"
+  }
+},
+{
+  "model": "api.devicecategory",
+  "pk": 13,
+  "fields": {
+    "name": "Microcontrollers",
+    "description": "Development boards and microcontrollers",
+    "icon": "microchip",
+    "color": "#6B7280",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.540Z",
+    "updated_at": "2025-08-10T02:59:25.540Z"
+  }
+},
+{
+  "model": "api.devicecategory",
+  "pk": 14,
+  "fields": {
+    "name": "Tools",
+    "description": "Hardware tools and equipment",
+    "icon": "tools",
+    "color": "#6B7280",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.546Z",
+    "updated_at": "2025-08-10T02:59:25.547Z"
+  }
+},
+{
+  "model": "api.devicecategory",
+  "pk": 15,
+  "fields": {
+    "name": "Cameras",
+    "description": "Digital cameras and imaging equipment",
+    "icon": "camera",
+    "color": "#6B7280",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.552Z",
+    "updated_at": "2025-08-10T02:59:25.552Z"
+  }
+},
+{
+  "model": "api.location",
+  "pk": 5,
+  "fields": {
+    "name": "Main Lab",
+    "building": "Queen's Building",
+    "room": "QE/1.23",
+    "floor": "1st Floor",
+    "description": "Primary robotics laboratory",
+    "contact_person": "Dr. Smith",
+    "contact_email": "smith@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4001",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.561Z",
+    "updated_at": "2025-08-10T02:59:25.561Z"
+  }
+},
+{
+  "model": "api.location",
+  "pk": 6,
+  "fields": {
+    "name": "Storage Room A",
+    "building": "Queen's Building",
+    "room": "QE/1.15",
+    "floor": "1st Floor",
+    "description": "Secure storage for equipment",
+    "contact_person": "Lab Technician",
+    "contact_email": "lab.tech@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4002",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.568Z",
+    "updated_at": "2025-08-10T02:59:25.568Z"
+  }
+},
+{
+  "model": "api.location",
+  "pk": 7,
+  "fields": {
+    "name": "Project Room",
+    "building": "Queen's Building",
+    "room": "QE/2.10",
+    "floor": "2nd Floor",
+    "description": "Student project workspace",
+    "contact_person": "Dr. Jones",
+    "contact_email": "jones@cardiff.ac.uk",
+    "contact_phone": "+44 29 2087 4003",
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.572Z",
+    "updated_at": "2025-08-10T02:59:25.572Z"
+  }
+},
+{
+  "model": "sites.site",
+  "fields": {
+    "domain": "example.com",
+    "name": "example.com"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "add_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "change_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "delete_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view log entry",
+    "content_type": [
+      "admin",
+      "logentry"
+    ],
+    "codename": "view_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "add_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "change_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "delete_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view permission",
+    "content_type": [
+      "auth",
+      "permission"
+    ],
+    "codename": "view_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "add_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "change_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "delete_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view group",
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "codename": "view_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "add_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "change_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "delete_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view content type",
+    "content_type": [
+      "contenttypes",
+      "contenttype"
+    ],
+    "codename": "view_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "add_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "change_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "delete_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view session",
+    "content_type": [
+      "sessions",
+      "session"
+    ],
+    "codename": "view_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add User",
+    "content_type": [
+      "api",
+      "user"
+    ],
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change User",
+    "content_type": [
+      "api",
+      "user"
+    ],
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete User",
+    "content_type": [
+      "api",
+      "user"
+    ],
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view User",
+    "content_type": [
+      "api",
+      "user"
+    ],
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Device Category",
+    "content_type": [
+      "api",
+      "devicecategory"
+    ],
+    "codename": "add_devicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Device Category",
+    "content_type": [
+      "api",
+      "devicecategory"
+    ],
+    "codename": "change_devicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Device Category",
+    "content_type": [
+      "api",
+      "devicecategory"
+    ],
+    "codename": "delete_devicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Device Category",
+    "content_type": [
+      "api",
+      "devicecategory"
+    ],
+    "codename": "view_devicecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Location",
+    "content_type": [
+      "api",
+      "location"
+    ],
+    "codename": "add_location"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Location",
+    "content_type": [
+      "api",
+      "location"
+    ],
+    "codename": "change_location"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Location",
+    "content_type": [
+      "api",
+      "location"
+    ],
+    "codename": "delete_location"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Location",
+    "content_type": [
+      "api",
+      "location"
+    ],
+    "codename": "view_location"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Device",
+    "content_type": [
+      "api",
+      "device"
+    ],
+    "codename": "add_device"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Device",
+    "content_type": [
+      "api",
+      "device"
+    ],
+    "codename": "change_device"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Device",
+    "content_type": [
+      "api",
+      "device"
+    ],
+    "codename": "delete_device"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Device",
+    "content_type": [
+      "api",
+      "device"
+    ],
+    "codename": "view_device"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Reservation",
+    "content_type": [
+      "api",
+      "reservation"
+    ],
+    "codename": "add_reservation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Reservation",
+    "content_type": [
+      "api",
+      "reservation"
+    ],
+    "codename": "change_reservation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Reservation",
+    "content_type": [
+      "api",
+      "reservation"
+    ],
+    "codename": "delete_reservation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Reservation",
+    "content_type": [
+      "api",
+      "reservation"
+    ],
+    "codename": "view_reservation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Feedback",
+    "content_type": [
+      "api",
+      "feedback"
+    ],
+    "codename": "add_feedback"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Feedback",
+    "content_type": [
+      "api",
+      "feedback"
+    ],
+    "codename": "change_feedback"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Feedback",
+    "content_type": [
+      "api",
+      "feedback"
+    ],
+    "codename": "delete_feedback"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Feedback",
+    "content_type": [
+      "api",
+      "feedback"
+    ],
+    "codename": "view_feedback"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Notification",
+    "content_type": [
+      "api",
+      "notification"
+    ],
+    "codename": "add_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Notification",
+    "content_type": [
+      "api",
+      "notification"
+    ],
+    "codename": "change_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Notification",
+    "content_type": [
+      "api",
+      "notification"
+    ],
+    "codename": "delete_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Notification",
+    "content_type": [
+      "api",
+      "notification"
+    ],
+    "codename": "view_notification"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add User Activity",
+    "content_type": [
+      "api",
+      "useractivity"
+    ],
+    "codename": "add_useractivity"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change User Activity",
+    "content_type": [
+      "api",
+      "useractivity"
+    ],
+    "codename": "change_useractivity"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete User Activity",
+    "content_type": [
+      "api",
+      "useractivity"
+    ],
+    "codename": "delete_useractivity"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view User Activity",
+    "content_type": [
+      "api",
+      "useractivity"
+    ],
+    "codename": "view_useractivity"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Audit Log",
+    "content_type": [
+      "api",
+      "auditlog"
+    ],
+    "codename": "add_auditlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Audit Log",
+    "content_type": [
+      "api",
+      "auditlog"
+    ],
+    "codename": "change_auditlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Audit Log",
+    "content_type": [
+      "api",
+      "auditlog"
+    ],
+    "codename": "delete_auditlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Audit Log",
+    "content_type": [
+      "api",
+      "auditlog"
+    ],
+    "codename": "view_auditlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Outstanding Token",
+    "content_type": [
+      "token_blacklist",
+      "outstandingtoken"
+    ],
+    "codename": "add_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Outstanding Token",
+    "content_type": [
+      "token_blacklist",
+      "outstandingtoken"
+    ],
+    "codename": "change_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Outstanding Token",
+    "content_type": [
+      "token_blacklist",
+      "outstandingtoken"
+    ],
+    "codename": "delete_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Outstanding Token",
+    "content_type": [
+      "token_blacklist",
+      "outstandingtoken"
+    ],
+    "codename": "view_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add Blacklisted Token",
+    "content_type": [
+      "token_blacklist",
+      "blacklistedtoken"
+    ],
+    "codename": "add_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change Blacklisted Token",
+    "content_type": [
+      "token_blacklist",
+      "blacklistedtoken"
+    ],
+    "codename": "change_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete Blacklisted Token",
+    "content_type": [
+      "token_blacklist",
+      "blacklistedtoken"
+    ],
+    "codename": "delete_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view Blacklisted Token",
+    "content_type": [
+      "token_blacklist",
+      "blacklistedtoken"
+    ],
+    "codename": "view_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add site",
+    "content_type": [
+      "sites",
+      "site"
+    ],
+    "codename": "add_site"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change site",
+    "content_type": [
+      "sites",
+      "site"
+    ],
+    "codename": "change_site"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete site",
+    "content_type": [
+      "sites",
+      "site"
+    ],
+    "codename": "delete_site"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view site",
+    "content_type": [
+      "sites",
+      "site"
+    ],
+    "codename": "view_site"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add email address",
+    "content_type": [
+      "account",
+      "emailaddress"
+    ],
+    "codename": "add_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change email address",
+    "content_type": [
+      "account",
+      "emailaddress"
+    ],
+    "codename": "change_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete email address",
+    "content_type": [
+      "account",
+      "emailaddress"
+    ],
+    "codename": "delete_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view email address",
+    "content_type": [
+      "account",
+      "emailaddress"
+    ],
+    "codename": "view_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add email confirmation",
+    "content_type": [
+      "account",
+      "emailconfirmation"
+    ],
+    "codename": "add_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change email confirmation",
+    "content_type": [
+      "account",
+      "emailconfirmation"
+    ],
+    "codename": "change_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete email confirmation",
+    "content_type": [
+      "account",
+      "emailconfirmation"
+    ],
+    "codename": "delete_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view email confirmation",
+    "content_type": [
+      "account",
+      "emailconfirmation"
+    ],
+    "codename": "view_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add social application",
+    "content_type": [
+      "socialaccount",
+      "socialapp"
+    ],
+    "codename": "add_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change social application",
+    "content_type": [
+      "socialaccount",
+      "socialapp"
+    ],
+    "codename": "change_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete social application",
+    "content_type": [
+      "socialaccount",
+      "socialapp"
+    ],
+    "codename": "delete_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view social application",
+    "content_type": [
+      "socialaccount",
+      "socialapp"
+    ],
+    "codename": "view_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add social account",
+    "content_type": [
+      "socialaccount",
+      "socialaccount"
+    ],
+    "codename": "add_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change social account",
+    "content_type": [
+      "socialaccount",
+      "socialaccount"
+    ],
+    "codename": "change_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete social account",
+    "content_type": [
+      "socialaccount",
+      "socialaccount"
+    ],
+    "codename": "delete_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view social account",
+    "content_type": [
+      "socialaccount",
+      "socialaccount"
+    ],
+    "codename": "view_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can add social application token",
+    "content_type": [
+      "socialaccount",
+      "socialtoken"
+    ],
+    "codename": "add_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can change social application token",
+    "content_type": [
+      "socialaccount",
+      "socialtoken"
+    ],
+    "codename": "change_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can delete social application token",
+    "content_type": [
+      "socialaccount",
+      "socialtoken"
+    ],
+    "codename": "delete_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "fields": {
+    "name": "Can view social application token",
+    "content_type": [
+      "socialaccount",
+      "socialtoken"
+    ],
+    "codename": "view_socialtoken"
+  }
+},
+{
+  "model": "api.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$b3mi4Oja82wzpMqGpnv6h8$PJKkMHVRwoVWYa7LoxzYkoVKOZfIi3OI7bAVJyTbRSQ=",
+    "last_login": "2025-08-09T17:26:04.887Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Admin",
+    "last_name": "User",
+    "email": "admin@cardiff.ac.uk",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-08-09T16:51:39.692Z",
+    "student_id": "ADMIN001",
+    "phone_number": "+44 29 2087 4000",
+    "department": "Computer Science",
+    "year_of_study": null,
+    "profile_image": "",
+    "bio": "",
+    "email_notifications": true,
+    "sms_notifications": false,
+    "created_at": "2025-08-09T16:51:39.693Z",
+    "updated_at": "2025-08-09T16:51:39.998Z",
+    "last_login_ip": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$Y4WZA6MxVpY2qbsqXhGiwU$2DVinzRe6jeya6KgqDbQx2E6oR3821bDZFqQAriZsG8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "lab_manager",
+    "first_name": "Lab",
+    "last_name": "Manager",
+    "email": "lab.manager@cardiff.ac.uk",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-08-10T02:59:23.802Z",
+    "student_id": "STAFF001",
+    "phone_number": "+44 29 2087 4001",
+    "department": "Computer Science",
+    "year_of_study": null,
+    "profile_image": "",
+    "bio": "",
+    "email_notifications": true,
+    "sms_notifications": true,
+    "created_at": "2025-08-10T02:59:23.802Z",
+    "updated_at": "2025-08-10T02:59:24.192Z",
+    "last_login_ip": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$DQfqqebJnxMpd6wqN5w1dx$rdP5ZvMOVNsG9vJmxrt7/+yZ0gHkBaEBUBI89AOr7HM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "student1",
+    "first_name": "Alice",
+    "last_name": "Johnson",
+    "email": "student1@cardiff.ac.uk",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-08-10T02:59:24.222Z",
+    "student_id": "C1234567",
+    "phone_number": "+44 7700 900001",
+    "department": "Computer Science",
+    "year_of_study": 3,
+    "profile_image": "",
+    "bio": "",
+    "email_notifications": true,
+    "sms_notifications": false,
+    "created_at": "2025-08-10T02:59:24.222Z",
+    "updated_at": "2025-08-10T02:59:24.689Z",
+    "last_login_ip": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$t6VzNvGaCdLYSUganteJBF$J8mwJIiK7FXTHlX2Lkn2Q0DKpJ7myLP8TLvTZlFyefA=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "student2",
+    "first_name": "Bob",
+    "last_name": "Smith",
+    "email": "student2@cardiff.ac.uk",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-08-10T02:59:24.701Z",
+    "student_id": "C1234568",
+    "phone_number": "+44 7700 900002",
+    "department": "Engineering",
+    "year_of_study": 2,
+    "profile_image": "",
+    "bio": "",
+    "email_notifications": true,
+    "sms_notifications": false,
+    "created_at": "2025-08-10T02:59:24.701Z",
+    "updated_at": "2025-08-10T02:59:25.161Z",
+    "last_login_ip": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$isv8B11xFSKz2wcHPYcgm6$6iml+oOhtrxSd/k0d8K9D6fSe0/GovFjOU7L0EcTeXA=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "student3",
+    "first_name": "Carol",
+    "last_name": "Williams",
+    "email": "student3@cardiff.ac.uk",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-08-10T02:59:25.170Z",
+    "student_id": "C1234569",
+    "phone_number": "+44 7700 900003",
+    "department": "Physics",
+    "year_of_study": 4,
+    "profile_image": "",
+    "bio": "",
+    "email_notifications": true,
+    "sms_notifications": false,
+    "created_at": "2025-08-10T02:59:25.170Z",
+    "updated_at": "2025-08-10T02:59:25.520Z",
+    "last_login_ip": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.device",
+  "pk": "6f9eea30-6396-44b1-8179-d02ff8672dac",
+  "fields": {
+    "name": "TurtleBot3 Burger #1",
+    "description": "Compact robot platform for education",
+    "model_number": "TurtleBot3 Burger",
+    "serial_number": "TB3B-001",
+    "manufacturer": "ROBOTIS",
+    "category": 11,
+    "location": 5,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "dimensions": "138mm x 178mm x 192mm",
+      "weight": "1kg",
+      "max_speed": "0.22 m/s",
+      "sensors": [
+        "LIDAR",
+        "IMU",
+        "Encoder"
+      ],
+      "connectivity": [
+        "WiFi",
+        "Bluetooth"
+      ],
+      "battery_life": "2.5 hours"
+    },
+    "purchase_date": "2024-08-10",
+    "purchase_price": null,
+    "warranty_expiry": "2026-08-10",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.581Z",
+    "updated_at": "2025-08-10T02:59:25.581Z",
+    "created_by": null
+  }
+},
+{
+  "model": "api.device",
+  "pk": "e6141c52-3f7e-4329-8157-66c0899ef548",
+  "fields": {
+    "name": "Ultrasonic Sensor #1",
+    "description": "Distance measurement sensor",
+    "model_number": "HC-SR04",
+    "serial_number": "US-HC04-001",
+    "manufacturer": "Generic",
+    "category": 12,
+    "location": 6,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "range": "2cm - 400cm",
+      "accuracy": "3mm",
+      "operating_voltage": "5V",
+      "frequency": "40Hz"
+    },
+    "purchase_date": "2025-05-12",
+    "purchase_price": null,
+    "warranty_expiry": "2026-05-12",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.593Z",
+    "updated_at": "2025-08-10T02:59:25.593Z",
+    "created_by": null
+  }
+},
+{
+  "model": "api.device",
+  "pk": "f40a6c2c-0a46-47a3-b330-29dcc05b4829",
+  "fields": {
+    "name": "Arduino Uno R3 #1",
+    "description": "Microcontroller board for prototyping",
+    "model_number": "Arduino Uno R3",
+    "serial_number": "ARD-UNO-001",
+    "manufacturer": "Arduino",
+    "category": 13,
+    "location": 6,
+    "status": "available",
+    "condition": "good",
+    "image": "",
+    "manual_url": "",
+    "specifications": {
+      "microcontroller": "ATmega328P",
+      "operating_voltage": "5V",
+      "digital_pins": 14,
+      "analog_pins": 6,
+      "flash_memory": "32KB"
+    },
+    "purchase_date": "2025-02-11",
+    "purchase_price": null,
+    "warranty_expiry": "2027-02-06",
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "requires_training": false,
+    "max_reservation_hours": 24,
+    "advance_booking_days": 30,
+    "is_active": true,
+    "created_at": "2025-08-10T02:59:25.588Z",
+    "updated_at": "2025-08-10T02:59:25.588Z",
+    "created_by": null
+  }
+}
+]

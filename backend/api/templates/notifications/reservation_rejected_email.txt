@@ -1,0 +1,9 @@
+Reservation Rejected
+
+Hi {{ user.get_display_name|default:user.username }},
+
+Your reservation for {{ device.name }} has been rejected.
+{% if notes %}Reason: {{ notes }}{% endif %}
+
+View my reservations: {{ reservation_url }}
+

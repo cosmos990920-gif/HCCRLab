@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input { padding: 8px; width: 200px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; border: 1px solid #ddd; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>API Login Test</h1>
+    
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" value="testadmin" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" value="testpass123" required>
+        </div>
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div id="result" class="result" style="display: none;"></div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result';
+                resultDiv.innerHTML = 'Testing login...';
+                
+                // Test health endpoint first
+                console.log('Testing health endpoint...');
+                const healthResponse = await fetch(`${API_BASE_URL}/health/`);
+                const healthData = await healthResponse.json();
+                console.log('Health check:', healthData);
+                
+                // Test login
+                console.log('Testing login with:', { username, password });
+                const loginResponse = await fetch(`${API_BASE_URL}/auth/login/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // 使用真实登录接口，不再附带开发者头
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                console.log('Login response status:', loginResponse.status);
+                
+                if (loginResponse.ok) {
+                    const loginData = await loginResponse.json();
+                    console.log('Login success:', loginData);
+                    
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <h3>✅ Login Successful!</h3>
+                        <p><strong>User:</strong> ${loginData.user?.username || 'N/A'}</p>
+                        <p><strong>Email:</strong> ${loginData.user?.email || 'N/A'}</p>
+                        <p><strong>Staff:</strong> ${loginData.user?.is_staff || false}</p>
+                        <p><strong>Token:</strong> ${loginData.access ? 'Received' : 'Not received'}</p>
+                        <details>
+                            <summary>Full Response</summary>
+                            <pre>${JSON.stringify(loginData, null, 2)}</pre>
+                        </details>
+                    `;
+                } else {
+                    const errorText = await loginResponse.text();
+                    console.error('Login failed:', loginResponse.status, errorText);
+                    
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <h3>❌ Login Failed</h3>
+                        <p><strong>Status:</strong> ${loginResponse.status}</p>
+                        <p><strong>Error:</strong> ${errorText}</p>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Request failed:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3>❌ Request Failed</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>Make sure the backend server is running on http://localhost:8000</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

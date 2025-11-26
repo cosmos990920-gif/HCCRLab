@@ -1,0 +1,255 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+    &rsaquo; <a href="{% url 'admin:api_venue_changelist' %}">Venues</a>
+    &rsaquo; {{ venue.name }} Usage Statistics
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="venue-usage-stats">
+    <h1>{{ title }}</h1>
+    
+    <!-- Venue Information -->
+    <div class="module aligned">
+        <h2>Venue Information</h2>
+        <div class="form-row">
+            <div class="field-box">
+                <label>Name:</label>
+                <div class="readonly">{{ venue.name }}</div>
+            </div>
+            <div class="field-box">
+                <label>Number:</label>
+                <div class="readonly">{{ venue.number }}</div>
+            </div>
+            <div class="field-box">
+                <label>Location:</label>
+                <div class="readonly">{{ venue.location.name }}</div>
+            </div>
+            <div class="field-box">
+                <label>Capacity:</label>
+                <div class="readonly">{{ venue.capacity }}</div>
+            </div>
+            <div class="field-box">
+                <label>Status:</label>
+                <div class="readonly">
+                    {% if venue.is_active %}
+                        <span class="badge badge-success">Active</span>
+                    {% else %}
+                        <span class="badge badge-danger">Inactive</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Usage -->
+    <div class="module aligned">
+        <h2>Current Usage</h2>
+        <div class="usage-overview">
+            <div class="usage-metric">
+                <div class="metric-value">{{ current_reservations.count }}</div>
+                <div class="metric-label">Active Reservations</div>
+            </div>
+            <div class="usage-metric">
+                <div class="metric-value">{{ usage_percentage|floatformat:1 }}%</div>
+                <div class="metric-label">Usage Percentage</div>
+            </div>
+            <div class="usage-metric">
+                <div class="metric-value">{{ venue.capacity|add:"-"|add:current_reservations.count }}</div>
+                <div class="metric-label">Available Capacity</div>
+            </div>
+        </div>
+        
+        {% if current_reservations %}
+        <h3>Current Reservations</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Device</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in current_reservations %}
+                <tr>
+                    <td>{{ reservation.reservation.user.username }}</td>
+                    <td>{{ reservation.reservation.device.name }}</td>
+                    <td>{{ reservation.reservation.start_time|date:"Y-m-d H:i" }}</td>
+                    <td>{{ reservation.reservation.end_time|date:"Y-m-d H:i" }}</td>
+                    <td>{{ reservation.reservation.purpose|truncatechars:50 }}</td>
+                    <td>
+                        <span class="badge badge-info">{{ reservation.workflow_status|title }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="help">No current reservations for this venue.</p>
+        {% endif %}
+    </div>
+
+    <!-- Today's Reservations -->
+    <div class="module aligned">
+        <h2>Today's Reservations ({{ today_reservations.count }})</h2>
+        {% if today_reservations %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>User</th>
+                    <th>Device</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in today_reservations %}
+                <tr>
+                    <td>{{ reservation.reservation.start_time|date:"H:i" }} - {{ reservation.reservation.end_time|date:"H:i" }}</td>
+                    <td>{{ reservation.reservation.user.username }}</td>
+                    <td>{{ reservation.reservation.device.name }}</td>
+                    <td>
+                        {% with duration=reservation.reservation.end_time|timeuntil:reservation.reservation.start_time %}
+                            {{ duration }}
+                        {% endwith %}
+                    </td>
+                    <td>
+                        <span class="badge badge-success">{{ reservation.reservation.status|title }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="help">No reservations scheduled for today.</p>
+        {% endif %}
+    </div>
+
+    <!-- Weekly Statistics -->
+    <div class="module aligned">
+        <h2>Weekly Statistics ({{ weekly_reservations.count }} reservations)</h2>
+        {% if weekly_reservations %}
+        <div class="weekly-stats">
+            <div class="stat-item">
+                <label>Total Reservations:</label>
+                <span>{{ weekly_reservations.count }}</span>
+            </div>
+            <div class="stat-item">
+                <label>Average per Day:</label>
+                <span>{{ weekly_reservations.count|floatformat:1|div:7 }}</span>
+            </div>
+            <div class="stat-item">
+                <label>Most Active Day:</label>
+                <span>Coming soon</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="help">No reservations in the past week.</p>
+        {% endif %}
+    </div>
+
+    <!-- Actions -->
+    <div class="submit-row">
+        <a href="{% url 'admin:api_venue_changelist' %}" class="default">Back to Venue List</a>
+        <a href="{% url 'admin:api_venue_change' venue.id %}" class="default">Edit Venue</a>
+    </div>
+</div>
+
+<style>
+.venue-usage-stats .usage-overview {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.venue-usage-stats .usage-metric {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex: 1;
+}
+
+.venue-usage-stats .metric-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #417690;
+}
+
+.venue-usage-stats .metric-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+.venue-usage-stats .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.venue-usage-stats .table th,
+.venue-usage-stats .table td {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.venue-usage-stats .table th {
+    background: #f8f9fa;
+    font-weight: bold;
+}
+
+.venue-usage-stats .badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.venue-usage-stats .badge-success {
+    background: #28a745;
+    color: white;
+}
+
+.venue-usage-stats .badge-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.venue-usage-stats .badge-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.venue-usage-stats .weekly-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.venue-usage-stats .stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.venue-usage-stats .stat-item label {
+    font-weight: bold;
+}
+</style>
+{% endblock %}
